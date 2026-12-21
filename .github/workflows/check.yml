@@ -66,7 +66,8 @@ jobs:
           MAX_CHECK_NODES: ${{ github.event.inputs.max_nodes || '0' }}
           CHECK_RETRIES: '1'
           EDGE_PER_NODE: '1'
-          EDGE_HOSTS: "cm.cf.090227.xyz:443,cf.090227.xyz:443,saas.sin.fan:443"
+          EDGE_HOSTS: "cm.cf.090227.xyz:443"
+          PROBE_EDGES: '0'  # 移动入口 cm 关闭探活过滤，保证不被探活剔除
           MAX_RESIDENTIAL_PER_COUNTRY: '10'
           MIN_SUCCESS_RATIO: '0'
         run: python vpngate.py
