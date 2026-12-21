@@ -1200,16 +1200,10 @@ def build_nodes_text(data: dict[str, Any], edge_hosts: list[str], cfg: Config) -
             key=lambda n: (n.get("residential") != "residential", n.get("latency_ms") is None, n.get("latency_ms") or 0),
         )
         residential = [n for n in nodes if n.get("residential") == "residential"]
-        others = [n for n in nodes if n.get("residential") != "residential"]
         res_picked = (
             residential
             if cfg.max_residential_per_country == 0
             else residential[: cfg.max_residential_per_country]
-        )
-        other_picked = (
-            others
-            if cfg.max_datacenter_per_country == 0
-            else others[: cfg.max_datacenter_per_country]
         )
         chosen = res_picked  # 精选：只输出住宅节点，机房/未知不要
         counters = {"residential": 0, "datacenter": 0, "unknown": 0}
