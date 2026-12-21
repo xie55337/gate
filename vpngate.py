@@ -1192,6 +1192,8 @@ def build_nodes_text(data: dict[str, Any], edge_hosts: list[str], cfg: Config) -
         key=lambda kv: (-int(kv[1].get("count") or 0), str(kv[1].get("code") or kv[0])),
     )
     for code, group in ordered:
+        if code not in {"US", "JP", "HK"}:  # 精选：只输出美国/日本/香港
+            continue
         name = COUNTRY_ZH.get(code) or group.get("name") or code
         nodes = sorted(
             group["nodes"],
@@ -1209,7 +1211,7 @@ def build_nodes_text(data: dict[str, Any], edge_hosts: list[str], cfg: Config) -
             if cfg.max_datacenter_per_country == 0
             else others[: cfg.max_datacenter_per_country]
         )
-        chosen = res_picked + other_picked
+        chosen = res_picked  # 精选：只输出住宅节点，机房/未知不要
         counters = {"residential": 0, "datacenter": 0, "unknown": 0}
         for node in chosen:
             link = f"sstp://vpn:vpn@{node['host']}:{node['port']}"
