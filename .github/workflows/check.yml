@@ -66,8 +66,8 @@ jobs:
           MAX_CHECK_NODES: ${{ github.event.inputs.max_nodes || '0' }}
           CHECK_RETRIES: '1'
           EDGE_PER_NODE: '1'
-          EDGE_HOSTS: "cm.cf.090227.xyz:443"
-          PROBE_EDGES: '0'  # 移动入口 cm 关闭探活过滤，保证不被探活剔除
+          EDGE_HOSTS: "cu.cf.090227.xyz:8443,104.18.43.174:8443,172.64.144.82:443,172.64.144.82:8443,www.shopify.com:443,www.shopify.com:8443,skk.moe:443,cf.090227.xyz:2096"
+          PROBE_EDGES: '0'  # 移动实测能通入口关闭探活过滤，保证不被探活剔除
           MAX_RESIDENTIAL_PER_COUNTRY: '10'
           MIN_SUCCESS_RATIO: '0'
         run: python vpngate.py
